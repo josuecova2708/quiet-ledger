@@ -2,6 +2,7 @@
 // Run once after changing the design: `npm run og`. Needs network access (Google Fonts).
 import { writeFile, copyFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 import { ImageResponse } from "next/dist/compiled/@vercel/og/index.node.js";
 
 const APP = fileURLToPath(new URL("../src/app/", import.meta.url));
@@ -10,9 +11,6 @@ const C = {
   ink: "#0A0A0B",
   fg: "#EDEBE6",
   muted: "#A8A59E",
-  line3: "#3A3936",
-  field: "#121213",
-  art: "#1E1E20",
   accent: "#F2B544",
 };
 
@@ -43,38 +41,26 @@ const logo = (size) =>
     h("rect", { x: 17, y: 17, width: 6, height: 6, fill: C.accent }),
   );
 
-const bars = [
-  [40, 300, 120], [88, 260, 160], [136, 320, 100], [184, 220, 200],
-  [232, 280, 140], [280, 180, 240], [328, 240, 180],
-];
+// Background art (right side) from public/media/og-base.webp. Satori cannot decode WebP, so convert to PNG.
+const basePng = await sharp(fileURLToPath(new URL("../public/media/og-base.webp", import.meta.url)))
+  .resize(1200, 630)
+  .png()
+  .toBuffer();
+const baseSrc = `data:image/png;base64,${basePng.toString("base64")}`;
 
-const art = h(
-  "div",
-  { style: { display: "flex", width: 360, height: 450, border: `1px solid ${C.line3}`, background: C.field } },
-  h(
-    "svg",
-    { width: 360, height: 450, viewBox: "0 0 400 500" },
-    ...bars.map(([x, y, height]) => h("rect", { x, y, width: 28, height, fill: C.art })),
-    h("polyline", {
-      points: "54,300 102,260 150,320 198,220 246,280 294,180 342,240",
-      fill: "none",
-      stroke: C.line3,
-      strokeWidth: 2,
-    }),
-  ),
-);
-
+// The art occupies x >= ~760, so the text column stays within the left 680px.
 const og = h(
   "div",
-  {
-    style: {
-      width: "100%", height: "100%", display: "flex", background: C.ink, color: C.fg,
-      padding: "64px 72px", justifyContent: "space-between", alignItems: "center",
-    },
-  },
+  { style: { width: "100%", height: "100%", display: "flex", position: "relative", background: C.ink, color: C.fg } },
+  h("img", { src: baseSrc, width: 1200, height: 630, style: { position: "absolute", left: 0, top: 0 } }),
   h(
     "div",
-    { style: { display: "flex", flexDirection: "column", height: "100%", justifyContent: "space-between" } },
+    {
+      style: {
+        position: "absolute", left: 72, top: 64, bottom: 64, width: 640,
+        display: "flex", flexDirection: "column", justifyContent: "space-between",
+      },
+    },
     h(
       "div",
       { style: { display: "flex", alignItems: "center", gap: 16 } },
@@ -90,11 +76,10 @@ const og = h(
     ),
     h(
       "div",
-      { style: { fontFamily: "JetBrains Mono", fontSize: 20, letterSpacing: 2, color: C.muted } },
+      { style: { display: "flex", fontFamily: "JetBrains Mono", fontSize: 20, letterSpacing: 2, color: C.muted } },
       "■ FREE EMAIL COURSE · 5 DAYS · 10 MIN A DAY",
     ),
   ),
-  art,
 );
 
 const fonts = await Promise.all([

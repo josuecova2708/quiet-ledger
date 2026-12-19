@@ -20,15 +20,19 @@ for CTAs and small highlights, no gradients, no purple, no emoji, no drop shadow
 - Next.js (App Router) + TypeScript + Tailwind, deployed on Vercel.
 - Routes: `/` (landing), `/thank-you`, `/privacy`, `/terms` (short real pages).
 - All copy in `src/content.ts` so it can be changed quickly.
-- Static rendering; client JS only for the form, video facade, FAQ and sticky CTA.
+- Static rendering; client JS only for the form, hero media, reveal helper and sticky CTA.
 
 ## Phase 1 — Build the page
 
-- Recreate the design as components (Header, Hero, Problem, Days, Instructor, FAQ,
-  FinalCta, Footer).
+- Recreate the design as components (Header, Hero, Problem, Days, EmailPreview, FAQ,
+  FinalCta, Footer). EmailPreview ("03 / WHAT DAY 1 LOOKS LIKE") replaces the Instructor
+  section: an HTML/CSS mockup of the Day 1 email, copy shared with the real email.
 - `next/font` for the three fonts, `next/image` with explicit sizes.
-- Video: click-to-play facade (thumbnail + button); load the YouTube/Vimeo iframe
-  only after click. Video URL comes from `content.ts`.
+- Hero media: silent looping clip (`/media/hero-loop.mp4`, `preload="none"`, poster
+  `/media/poster.webp`) in the 4:5 box. Plays only while in view; never under reduced motion.
+  The poster is the LCP element. Label: "5 DAYS · 10 MIN A DAY".
+- Simple one-shot motion (CSS + a tiny IntersectionObserver helper), opacity/transform/color
+  only, fully disabled under prefers-reduced-motion.
 - Sticky bottom CTA on mobile (< 768px) that scrolls to the form; hide it while the
   hero form is visible (IntersectionObserver).
 - FAQ with native `<details>`.
@@ -58,7 +62,6 @@ n8n flow (built separately): Webhook (POST, production URL) → Google Sheets
   - `cta_click` {location: header | hero | final | sticky}
   - `form_start` (first focus on email)
   - `lead_submit` {variant}
-  - `video_play`
   - `scroll_depth` {percent: 25 | 50 | 75 | 90}, once each
   - `/thank-you`: `generate_lead` once per session
   - Every event includes `variant`.

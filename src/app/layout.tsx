@@ -55,7 +55,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${interTight.variable} ${jetbrainsMono.variable} ${silkscreen.variable}`}
+      // The inline script below adds data-js before first paint.
+      suppressHydrationWarning
     >
+      <head>
+        {/* Scroll-reveal "before" states apply only when JS runs (see globals.css). */}
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.setAttribute("data-js","")` }} />
+      </head>
       <body>{children}</body>
     </html>
   );

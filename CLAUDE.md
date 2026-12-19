@@ -12,15 +12,20 @@ Full brief: `docs/BRIEF.md`. Approved design (static, variant A): `docs/design-r
 ## Hard content rules
 
 - **Concept project, fictional brand.** No fake testimonials, student counts, return figures or
-  invented people. The instructor stays a clearly marked placeholder until a real one exists.
+  invented people. There is no instructor section; do not add one with an invented person.
+- Course copy (incl. the Day 1 email) is plain English, no hype, never financial advice.
 - The footer always keeps the "Not financial advice" disclaimer.
 - **All copy lives in `src/content.ts`.** Components never hard-code user-facing text.
+- The Day 1 email (`dayOneEmail`) is the single source for both the on-page preview and the
+  real email: `dayOneEmailText()` / `dayOneEmailHtml(siteUrl)`; `npm run email` writes
+  `emails/day-1.{html,txt}` for n8n. Email images stay JPG/PNG (no WebP in email clients).
 
 ## Design rules
 
 - Match `docs/design-reference.html` closely: colors, fonts, spacing, section order, copy.
 - Near-black background `#0A0A0B` with a 22px dot grid (`#1C1C1E` dots). This dot grid is the
-  only gradient allowed because it is in the approved design. Use no other gradients.
+  only gradient allowed because it is in the approved design. The one other exception is the
+  transparency mask that fades out the email preview's cut-off paragraph. No color gradients.
 - **One accent: `#F2B544`.** Use it only for CTAs and small highlights (labels, day numbers,
   FAQ "+", final "THEN DECIDE."). CTA hover is `#FFC85E`.
 - No gradients, no purple, no emoji, no drop shadows, no rounded corners. Borders are 1px hairlines.
@@ -34,7 +39,7 @@ Full brief: `docs/BRIEF.md`. Approved design (static, variant A): `docs/design-r
   | `ink` | `#0A0A0B` | page background, text on accent |
   | `surface` | `#0E0E0F` | alternating section background |
   | `field` | `#121213` | input and video background |
-  | `panel` | `#17171A` | photo placeholder |
+  | `panel` | `#17171A` | spare panel background |
   | `line` / `line-2` / `line-3` | `#232325` / `#2A2A2C` / `#3A3936` | section / row / control borders |
   | `fg` | `#EDEBE6` | primary text |
   | `fg-2` | `#C9C6BF` | body copy |
@@ -45,16 +50,32 @@ Full brief: `docs/BRIEF.md`. Approved design (static, variant A): `docs/design-r
 
 - Layout: max width 1280px content + 32px side padding (Tailwind `max-w-[1344px]`, FAQ `max-w-[1024px]`; the reference uses content-box), section eyebrows are
   `NN / TITLE` in 12px mono with 2px tracking.
-- Section order: Header → Hero (form + video) → 01 Problem → 02 Days → 03 Instructor →
-  04 FAQ → Final CTA → Footer. Mobile also gets a sticky CTA.
+- Section order: Header → Hero (form + looping media) → 01 Problem → 02 Days →
+  03 Email preview ("What Day 1 looks like") → 04 FAQ → Final CTA → Footer. Mobile also gets a
+  sticky CTA.
+
+## Motion rules
+
+- CSS only plus the one-shot `RevealObserver` (sets `data-revealed` on `[data-reveal]` elements).
+  No animation libraries.
+- Animate only opacity, transform and colors. Never anything that causes layout shift.
+- Every animation runs once. Under `prefers-reduced-motion: reduce` nothing animates and every
+  element is in its final state. "Before" states apply only under `html[data-js]` (set by an
+  inline script in the layout), so the page is fully visible without JS.
+- Current motion: hero pixel line types in on load (per-letter opacity, ≤ 1s, text in HTML);
+  Days rows fade/slide up 12px with the label turning amber (staggered); Problem labels glitch
+  once; email-preview squares fill amber one by one.
+- Hero media: a silent `<video>` loop (`/media/hero-loop.mp4`) over the poster `<img>`
+  (`/media/poster.webp`, preloaded, the LCP element). The video plays only while on screen, after
+  window load, and never under reduced motion or Save-Data. It stays transparent until playing.
 
 ## Accessibility and performance bar
 
 - One `<h1>` (hero). Labelled inputs. Visible focus states (2px accent outline, 2px offset).
 - Touch targets ≥ 44px. Text contrast ≥ 4.5:1.
-- Static rendering. Client JS only for: lead form, video facade, FAQ, sticky CTA (plus
-  tracking/A-B later).
-- `next/image` with explicit sizes. The video iframe loads only after a click.
+- Static rendering. Client JS only for: lead form, hero media, reveal helper, sticky CTA (plus
+  tracking/A-B later). The FAQ is native `<details>` with no JS.
+- `next/image` with explicit sizes. The hero clip uses `preload="none"`.
 - Target: Lighthouse mobile ≥ 95 in all four categories.
 
 ## Stack
@@ -66,13 +87,14 @@ Env vars: `N8N_WEBHOOK_URL`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_SITE_URL`.
 
 ## Phases (see brief for detail)
 
-1. **Build the page.** Components, fonts, video facade, sticky mobile CTA, native `<details>`
-   FAQ, metadata/OG/favicon/canonical. *(done)*
+1. **Build the page.** Components, fonts, hero media loop, email preview, motion, sticky mobile
+   CTA, native `<details>` FAQ, metadata/OG/favicon/canonical. *(done)*
 2. **Form → n8n.** zod validation (client + server), honeypot, `POST /api/lead` → `N8N_WEBHOOK_URL`
    with a 3s timeout. Never block the redirect and never put the email in a URL. UTMs are kept
    in sessionStorage. On success, redirect to `/thank-you`.
 3. **Tracking.** GTM, a typed `track()` helper that pushes to `dataLayer`, and the events
-   `cta_click`, `form_start`, `lead_submit`, `video_play`, `scroll_depth` and `generate_lead`.
+   `cta_click`, `form_start`, `lead_submit`, `scroll_depth` and `generate_lead` (no video event:
+   the hero clip is decorative).
    Every event includes `variant`. Write `TRACKING.md`.
 4. **A/B test** on the hero headline. Middleware assigns a cookie (30 days) and rewrites to
    pre-rendered `/a` and `/b`. `?v=` forces a variant.
@@ -85,5 +107,15 @@ Env vars: `N8N_WEBHOOK_URL`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_SITE_URL`.
 npm run dev     # http://localhost:3000
 npm run build   # production build (check that / stays static)
 npm run lint
-npm run og      # regenerate the OG/Twitter PNGs and apple icon (scripts/og.mjs)
+npm run og      # regenerate OG/Twitter PNGs (over public/media/og-base.webp) + apple icon
+npm run email   # write emails/day-1.html + .txt from content.ts (set NEXT_PUBLIC_SITE_URL first)
+```
+
+Hero clip encoding (ffmpeg). The source is kept unserved in `assets/originals/` (720×1280); the
+served file is a centre 4:5 crop, no audio, ~316 KB:
+
+```
+ffmpeg -i assets/originals/hero-loop-original.mp4 -vf "crop=720:900:0:190" -an \
+  -c:v libx264 -preset veryslow -tune animation -crf 26 -profile:v high -pix_fmt yuv420p \
+  -movflags +faststart public/media/hero-loop.mp4
 ```

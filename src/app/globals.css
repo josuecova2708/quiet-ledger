@@ -77,6 +77,77 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Motion. One-shot only. Animates opacity / transform / colors (no layout).
+   Final states are the defaults, so with reduced motion or no JS everything is
+   simply shown. "Before" states need html[data-js] (set by an inline script)
+   and run only under prefers-reduced-motion: no-preference.
+   --------------------------------------------------------------------------- */
+
+/* Email preview progress squares: final state = filled amber. */
+.progress-sq {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+@keyframes ql-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ql-glitch {
+  0% { opacity: 1; transform: none; }
+  14% { opacity: 0.15; transform: translateX(-3px); }
+  28% { opacity: 1; transform: translateX(2px); }
+  42% { opacity: 0.5; transform: translateX(0); }
+  56% { opacity: 1; transform: translateX(-1px); }
+  70% { opacity: 0.25; transform: translateX(1px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero pixel line: letters appear one by one (pure CSS, ≤ 1s). */
+  .type-ch {
+    opacity: 0;
+    animation: ql-show 0s steps(1, end) var(--d, 0ms) forwards;
+  }
+
+  /* Days rows: fade + slide up 12px, label turns amber. */
+  [data-js] [data-reveal="row"] {
+    transition: opacity 500ms ease-out, transform 500ms ease-out;
+    transition-delay: var(--stagger, 0ms);
+  }
+  [data-js] [data-reveal="row"]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  [data-js] [data-reveal="row"] .day-label {
+    transition: color 300ms steps(2, end);
+    transition-delay: calc(var(--stagger, 0ms) + 250ms);
+  }
+  [data-js] [data-reveal="row"]:not([data-revealed]) .day-label {
+    color: var(--color-muted);
+  }
+
+  /* Problem labels: short pixel glitch flicker, once. */
+  [data-js] [data-reveal="glitch"][data-revealed] .glitch {
+    animation: ql-glitch 480ms steps(1, end) var(--stagger, 0ms) 1;
+  }
+
+  /* Email preview: squares fill amber one by one, then stay filled. */
+  [data-js] [data-reveal="squares"] .progress-sq {
+    transition: background-color 120ms steps(1, end);
+    transition-delay: calc(var(--i) * 180ms + 150ms);
+  }
+  [data-js] [data-reveal="squares"]:not([data-revealed]) .progress-sq {
+    background-color: transparent;
+  }
+}
+
 @utility pixel {
   font-family: var(--font-pixel);
   font-weight: 400;
