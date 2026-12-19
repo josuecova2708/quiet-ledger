@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Ledger — Free 5-day crypto course (design reference)</title>
+<!-- DESIGN REFERENCE ONLY. Variant A of the hero headline. Variant B: "Learn crypto" / "IN 5 CALM DAYS." -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0B}
+a{color:#EDEBE6}a:hover{color:#F2B544}
+.mono{font-family:'JetBrains Mono',monospace}
+.px{font-family:'Silkscreen',monospace;font-weight:400}
+input::placeholder{color:#7C7A75}
+input:focus{outline:2px solid #F2B544;outline-offset:2px}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+.cta:hover{background:#FFC85E}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;background:#0A0A0B;color:#EDEBE6;font-family:'Inter Tight',system-ui,sans-serif;background-image:radial-gradient(#1C1C1E 1px,transparent 1px);background-size:22px 22px">
+
+<header style="max-width:1280px;margin:0 auto;padding:24px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" fill="none" stroke="#EDEBE6" stroke-width="2"/><rect x="7" y="7" width="6" height="6" fill="#EDEBE6"/><rect x="17" y="7" width="6" height="6" fill="#EDEBE6"/><rect x="7" y="17" width="6" height="6" fill="#EDEBE6"/><rect x="17" y="17" width="6" height="6" fill="#F2B544"/></svg>
+<span class="px" style="font-size:16px;letter-spacing:1px">QUIET LEDGER</span>
+</a>
+<a href="#join" class="mono" style="font-size:13px;letter-spacing:1.5px;text-decoration:none;border:1px solid #3A3936;padding:12px 18px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">START THE FREE COURSE →</a>
+</header>
+
+<section id="top" style="max-width:1280px;margin:0 auto;padding:72px 32px 96px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:2px;color:#A8A59E">■ FREE EMAIL COURSE · 5 DAYS · 10 MIN A DAY</p>
+<h1 style="margin:0;line-height:.92;letter-spacing:-2px">
+<span style="display:block;font-size:clamp(56px,8vw,112px);font-weight:800">Crypto,</span>
+<span class="px" style="display:block;font-size:clamp(44px,6.4vw,90px);letter-spacing:0;line-height:1;margin-top:12px;white-space:pre-line">WITHOUT
+THE HYPE.</span>
+</h1>
+<p class="mono" style="margin:0;font-size:16px;line-height:1.7;color:#C9C6BF;max-width:560px">Five short emails that explain how crypto actually works — wallets, risk, fees and scams — before you put a single dollar in.</p>
+<form id="join" style="display:flex;flex-wrap:wrap;gap:12px;max-width:560px">
+<label for="email" class="mono" style="position:absolute;left:-9999px">Email address</label>
+<input id="email" type="email" required placeholder="you@email.com" class="mono" style="flex:1 1 260px;min-height:56px;box-sizing:border-box;background:#121213;border:1px solid #3A3936;color:#EDEBE6;padding:0 18px;font-size:15px">
+<button type="submit" class="cta mono" style="flex:0 0 auto;min-height:56px;padding:0 26px;background:#F2B544;color:#0A0A0B;border:0;font-size:14px;font-weight:500;letter-spacing:1.5px;cursor:pointer">START THE FREE COURSE</button>
+</form>
+
+<p class="mono" style="margin:0;font-size:12px;color:#8E8B85">Free. No upsell in the course. Unsubscribe in one click.</p>
+</div>
+<div style="flex:1 1 380px;min-width:0">
+<button type="button" aria-label="Play the 2-minute intro video" style="all:unset;cursor:pointer;display:block;width:100%;aspect-ratio:4/5;position:relative;border:1px solid #3A3936;background:#121213;box-sizing:border-box">
+<svg viewBox="0 0 400 500" width="100%" height="100%" aria-hidden="true" style="position:absolute;inset:0">
+<g fill="#1E1E20"><rect x="40" y="300" width="28" height="120"/><rect x="88" y="260" width="28" height="160"/><rect x="136" y="320" width="28" height="100"/><rect x="184" y="220" width="28" height="200"/><rect x="232" y="280" width="28" height="140"/><rect x="280" y="180" width="28" height="240"/><rect x="328" y="240" width="28" height="180"/></g>
+<polyline points="54,300 102,260 150,320 198,220 246,280 294,180 342,240" fill="none" stroke="#3A3936" stroke-width="2"/>
+<circle cx="200" cy="200" r="46" fill="#F2B544"/><polygon points="188,178 188,222 222,200" fill="#0A0A0B"/>
+</svg>
+<span class="mono" style="position:absolute;left:20px;bottom:18px;font-size:12px;letter-spacing:1.5px;color:#C9C6BF">WATCH THE 2-MIN INTRO</span>
+</button>
+</div>
+</section>
+
+<section style="border-top:1px solid #232325;border-bottom:1px solid #232325;background:#0E0E0F">
+<div style="max-width:1280px;margin:0 auto;padding:88px 32px;display:flex;flex-direction:column;gap:44px">
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:2px;color:#A8A59E">01 / THE PROBLEM</p>
+<h2 style="margin:0;font-size:clamp(36px,4.5vw,60px);font-weight:800;letter-spacing:-1.5px;line-height:1;max-width:900px">Most people learn crypto from the loudest person in the room.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:#232325;border:1px solid #232325">
+<div style="background:#0E0E0F;padding:32px;display:flex;flex-direction:column;gap:14px"><span class="px" style="font-size:22px;color:#F2B544">FOMO</span><p class="mono" style="margin:0;font-size:14px;line-height:1.7;color:#C9C6BF">Buying because a chart went up, not because you understand what you bought.</p></div>
+<div style="background:#0E0E0F;padding:32px;display:flex;flex-direction:column;gap:14px"><span class="px" style="font-size:22px;color:#F2B544">HIDDEN FEES</span><p class="mono" style="margin:0;font-size:14px;line-height:1.7;color:#C9C6BF">Spreads, gas and withdrawal costs nobody mentions until they hit your balance.</p></div>
+<div style="background:#0E0E0F;padding:32px;display:flex;flex-direction:column;gap:14px"><span class="px" style="font-size:22px;color:#F2B544">SCAMS</span><p class="mono" style="margin:0;font-size:14px;line-height:1.7;color:#C9C6BF">Fake support agents, drainer links and "guaranteed" returns that look real.</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:96px 32px;display:flex;flex-direction:column;gap:44px">
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:2px;color:#A8A59E">02 / WHAT ARRIVES IN YOUR INBOX</p>
+<h2 style="margin:0;font-size:clamp(36px,4.5vw,60px);font-weight:800;letter-spacing:-1.5px;line-height:1">One idea a day. <span class="px" style="font-weight:400;letter-spacing:0">No jargon.</span></h2>
+<div style="display:flex;flex-direction:column;border-top:1px solid #2A2A2C">
+
+<div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:28px 0;border-bottom:1px solid #2A2A2C;align-items:baseline">
+<span class="px" style="flex:0 0 120px;font-size:20px;color:#F2B544">DAY 01</span>
+<span style="flex:1 1 280px;font-size:26px;font-weight:700;letter-spacing:-.5px">What a blockchain really is</span>
+<span class="mono" style="flex:1 1 320px;font-size:14px;line-height:1.7;color:#A8A59E">A ledger anyone can check — and what that does and does not protect you from.</span>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:28px 0;border-bottom:1px solid #2A2A2C;align-items:baseline">
+<span class="px" style="flex:0 0 120px;font-size:20px;color:#F2B544">DAY 02</span>
+<span style="flex:1 1 280px;font-size:26px;font-weight:700;letter-spacing:-.5px">Wallets &amp; keys</span>
+<span class="mono" style="flex:1 1 320px;font-size:14px;line-height:1.7;color:#A8A59E">Custodial vs self-custody, seed phrases, and the one mistake that is never reversible.</span>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:28px 0;border-bottom:1px solid #2A2A2C;align-items:baseline">
+<span class="px" style="flex:0 0 120px;font-size:20px;color:#F2B544">DAY 03</span>
+<span style="flex:1 1 280px;font-size:26px;font-weight:700;letter-spacing:-.5px">The real cost of a trade</span>
+<span class="mono" style="flex:1 1 320px;font-size:14px;line-height:1.7;color:#A8A59E">Spreads, network fees and withdrawal costs, with a worked example.</span>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:28px 0;border-bottom:1px solid #2A2A2C;align-items:baseline">
+<span class="px" style="flex:0 0 120px;font-size:20px;color:#F2B544">DAY 04</span>
+<span style="flex:1 1 280px;font-size:26px;font-weight:700;letter-spacing:-.5px">Spotting scams</span>
+<span class="mono" style="flex:1 1 320px;font-size:14px;line-height:1.7;color:#A8A59E">The six patterns behind most crypto scams, and how to check a link before you click.</span>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:28px 0;border-bottom:1px solid #2A2A2C;align-items:baseline">
+<span class="px" style="flex:0 0 120px;font-size:20px;color:#F2B544">DAY 05</span>
+<span style="flex:1 1 280px;font-size:26px;font-weight:700;letter-spacing:-.5px">Risk before returns</span>
+<span class="mono" style="flex:1 1 320px;font-size:14px;line-height:1.7;color:#A8A59E">Position sizing, volatility, and a simple checklist to use before any decision.</span>
+</div>
+
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:0 32px 96px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div data-picture-slot style="flex:1 1 300px;max-width:420px;aspect-ratio:1/1;background:#17171A;border:1px solid #2A2A2C;display:flex;align-items:center;justify-content:center;color:#7C7A75;font-family:'JetBrains Mono',monospace;font-size:12px">Instructor photo (sample)</div>
+<div style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:2px;color:#A8A59E">03 / WHO WRITES IT</p>
+<h2 style="margin:0;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:-1px;line-height:1.05">[INSTRUCTOR NAME]</h2>
+<p class="mono" style="margin:0;font-size:15px;line-height:1.75;color:#C9C6BF;max-width:620px">[Short, verifiable bio: role, years teaching, where. Concept project — replace with the real instructor before launch.]</p>
+</div>
+</section>
+
+<section style="border-top:1px solid #232325;background:#0E0E0F">
+<div style="max-width:960px;margin:0 auto;padding:96px 32px;display:flex;flex-direction:column;gap:32px">
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:2px;color:#A8A59E">04 / QUESTIONS</p>
+<div style="border-top:1px solid #2A2A2C">
+
+<details style="border-bottom:1px solid #2A2A2C">
+<summary style="display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:20px;font-weight:700;min-height:44px;align-items:center">Is it really free?<span class="plus px" aria-hidden="true" style="font-size:22px;color:#F2B544;transition:transform .2s">+</span></summary>
+<p class="mono" style="margin:0 0 24px;font-size:14px;line-height:1.75;color:#C9C6BF;max-width:720px">Yes. Five emails, no card required, and no sales pitch inside the lessons.</p>
+</details>
+
+<details style="border-bottom:1px solid #2A2A2C">
+<summary style="display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:20px;font-weight:700;min-height:44px;align-items:center">Do I need to own crypto?<span class="plus px" aria-hidden="true" style="font-size:22px;color:#F2B544;transition:transform .2s">+</span></summary>
+<p class="mono" style="margin:0 0 24px;font-size:14px;line-height:1.75;color:#C9C6BF;max-width:720px">No. The course is built for people who have not bought anything yet.</p>
+</details>
+
+<details style="border-bottom:1px solid #2A2A2C">
+<summary style="display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:20px;font-weight:700;min-height:44px;align-items:center">Will you tell me what to buy?<span class="plus px" aria-hidden="true" style="font-size:22px;color:#F2B544;transition:transform .2s">+</span></summary>
+<p class="mono" style="margin:0 0 24px;font-size:14px;line-height:1.75;color:#C9C6BF;max-width:720px">No. This is education, not financial advice. You will learn how to evaluate things yourself.</p>
+</details>
+
+<details style="border-bottom:1px solid #2A2A2C">
+<summary style="display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:20px;font-weight:700;min-height:44px;align-items:center">How long does each lesson take?<span class="plus px" aria-hidden="true" style="font-size:22px;color:#F2B544;transition:transform .2s">+</span></summary>
+<p class="mono" style="margin:0 0 24px;font-size:14px;line-height:1.75;color:#C9C6BF;max-width:720px">About 10 minutes. Each email has one idea and one short exercise.</p>
+</details>
+
+<details style="border-bottom:1px solid #2A2A2C">
+<summary style="display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:20px;font-weight:700;min-height:44px;align-items:center">What happens to my email?<span class="plus px" aria-hidden="true" style="font-size:22px;color:#F2B544;transition:transform .2s">+</span></summary>
+<p class="mono" style="margin:0 0 24px;font-size:14px;line-height:1.75;color:#C9C6BF;max-width:720px">It is used to send the course. You can unsubscribe from any email in one click.</p>
+</details>
+
+</div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:112px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px">
+<h2 style="margin:0;line-height:.95;letter-spacing:-1.5px"><span style="display:block;font-size:clamp(40px,6vw,84px);font-weight:800">Understand it first.</span><span class="px" style="display:block;font-size:clamp(36px,5.4vw,74px);color:#F2B544;margin-top:8px">THEN DECIDE.</span></h2>
+<a href="#join" class="cta mono" style="background:#F2B544;color:#0A0A0B;text-decoration:none;padding:0 32px;min-height:56px;display:inline-flex;align-items:center;font-size:14px;font-weight:500;letter-spacing:1.5px">START THE FREE COURSE</a>
+</section>
+
+<footer style="border-top:1px solid #232325">
+<div class="mono" style="max-width:1280px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:12px;line-height:1.7;color:#8E8B85">
+<span>Educational content only. Not financial advice. Crypto assets are volatile and you can lose money.</span>
+<span>Concept project by Josue Covarrubias · Privacy · Terms</span>
+</div>
+</footer>
+</div>
+</body>
+</html>
