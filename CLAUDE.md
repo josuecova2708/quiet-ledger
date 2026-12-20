@@ -107,15 +107,31 @@ Env vars (see `.env.example`): `N8N_WEBHOOK_URL`, optional `N8N_WEBHOOK_SECRET`,
 - The form guards against double submit (ref lock + disabled button), keeps a fixed button width
   while showing "SENDING…", and shows inline errors (`role="alert"`, `aria-invalid`).
 
+## Tracking
+
+- `src/lib/tracking.ts`: typed `track(event, params)` → `window.dataLayer`. It adds `variant` to
+  every event and resets other events' params to `undefined`, so GTM never sees stale values.
+  `trackThen()` waits for GTM's `eventCallback` (1.2s max) before leaving the page.
+- Events: `cta_click {location}` (header, hero, final, sticky), `form_start` (first focus, once
+  per page view), `lead_submit` (server accepted), `scroll_depth {percent}` (25/50/75/90, once
+  each, scroll only), `generate_lead` (`/thank-you`, once per session, only after a sign-up in
+  this session). There is no video event.
+- `<DataLayerInit variant?>` is an inline script that pushes `{ variant }` before GTM loads. Put
+  it on every page; only landing pages pass a variant.
+- GTM is loaded with `next/script` (afterInteractive) from `NEXT_PUBLIC_GTM_ID`, which is inlined
+  at build time, so redeploy after changing it.
+- **Full page loads only.** Internal links are plain `<a>`, and the success redirect uses
+  `window.location.assign`, so GTM "All Pages" tags (Meta PageView) fire on every page. The
+  lint disables on those lines are deliberate.
+- Lighthouse runs on this laptop vary with machine load. Check `environment.benchmarkIndex`
+  in the JSON: about 3300 is normal, and below about 1500 the scores aren't comparable.
+
 ## Phases (see brief for detail)
 
 1. **Build the page.** Components, fonts, hero media loop, email preview, motion, sticky mobile
    CTA, native `<details>` FAQ, metadata/OG/favicon/canonical. *(done)*
 2. **Form → n8n.** *(done)* See "Lead pipeline" above.
-3. **Tracking.** GTM, a typed `track()` helper that pushes to `dataLayer`, and the events
-   `cta_click`, `form_start`, `lead_submit`, `scroll_depth` and `generate_lead` (no video event:
-   the hero clip is decorative).
-   Every event includes `variant`. Write `TRACKING.md`.
+3. **Tracking.** *(done)* See "Tracking" above and `TRACKING.md`.
 4. **A/B test** on the hero headline. Middleware assigns a cookie (30 days) and rewrites to
    pre-rendered `/a` and `/b`. `?v=` forces a variant.
 5. **QA and polish.** Lighthouse, widths 360/390/768/1280/1440, event dedupe, form edge cases,
@@ -128,7 +144,7 @@ npm run dev     # http://localhost:3000
 npm run build   # production build (check that / stays static)
 npm run lint
 npm run og      # regenerate OG/Twitter PNGs (over public/media/og-base.webp) + apple icon
-npm run email   # write emails/day-1.html + .txt from content.ts (set NEXT_PUBLIC_SITE_URL first)
+npm run email   # write emails/day-1.html + .txt; fails unless NEXT_PUBLIC_SITE_URL is public https
 ```
 
 Hero clip encoding (ffmpeg). The source is kept unserved in `assets/originals/` (720×1280); the

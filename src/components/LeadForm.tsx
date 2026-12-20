@@ -1,10 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { hero, type Variant } from "@/content";
 import { captureAttribution } from "@/lib/attribution";
 import { emailSchema, HONEYPOT, type LeadResponse } from "@/lib/lead";
+import { STORAGE, track, trackThen, writeSession } from "@/lib/tracking";
 
 export const EMAIL_INPUT_ID = "email";
 const ERROR_ID = "email-error";
@@ -15,16 +15,15 @@ const CLIENT_TIMEOUT_MS = 12_000;
 const copy = hero.form;
 
 export function LeadForm({ variant = "a" }: { variant?: Variant }) {
-  const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const inFlight = useRef(false); // synchronous guard against double submit
+  const started = useRef(false); // form_start fires once per page view
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     captureAttribution(); // first-touch UTMs/referrer, stored for the session
-    router.prefetch("/thank-you");
-  }, [router]);
+  }, []);
 
   function fail(message: string) {
     inFlight.current = false;
@@ -63,7 +62,11 @@ export function LeadForm({ variant = "a" }: { variant?: Variant }) {
       });
       const body = (await res.json().catch(() => null)) as LeadResponse | null;
       if (res.ok && body?.ok) {
-        router.push("/thank-you"); // keep the button locked until we navigate away
+        writeSession(STORAGE.leadSubmitted, "1"); // lets /thank-you send generate_lead
+        // Full page load (not client routing) so every GTM "All Pages" tag fires on /thank-you.
+        // The button stays locked until the browser leaves.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Full page loads on purpose: GTM "All Pages" tags (Meta PageView) must fire on every page. See TRACKING.md.
+        trackThen("lead_submit", undefined, () => window.location.assign("/thank-you"));
         return;
       }
       fail(body && !body.ok && body.message ? body.message : copy.errors.generic);
@@ -96,6 +99,11 @@ export function LeadForm({ variant = "a" }: { variant?: Variant }) {
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? ERROR_ID : undefined}
         onInput={() => error && setError(null)}
+        onFocus={() => {
+          if (started.current) return;
+          started.current = true;
+          track("form_start");
+        }}
         className={`min-h-14 min-w-0 flex-[1_1_260px] appearance-none rounded-none border bg-field px-[18px] font-mono text-[15px] text-fg ${
           error ? "border-accent" : "border-line-3"
         }`}
@@ -110,6 +118,8 @@ export function LeadForm({ variant = "a" }: { variant?: Variant }) {
       <button
         type="submit"
         disabled={submitting}
+        // Mouse, tap and Enter in the field (implicit submit clicks the button) all count.
+        onClick={() => track("cta_click", { location: "hero" })}
         className="cta min-h-14 flex-none cursor-pointer rounded-none border-0 px-[26px] font-mono text-sm font-medium tracking-[1.5px] disabled:cursor-wait"
       >
         {/* Both labels share one grid cell, so the button never changes width. */}

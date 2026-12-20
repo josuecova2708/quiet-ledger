@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "og": "node scripts/og.mjs",
-    "email": "node --experimental-strip-types --no-warnings scripts/email.mjs"
+    "email": "node --env-file-if-exists=.env.local --experimental-strip-types --no-warnings scripts/email.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

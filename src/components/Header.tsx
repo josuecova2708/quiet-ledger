@@ -1,5 +1,6 @@
 import { header } from "@/content";
 import { LogoMark } from "./Logo";
+import { CtaLink } from "./tracking/CtaLink";
 
 export function Header() {
   return (
@@ -12,12 +13,13 @@ export function Header() {
         <LogoMark />
         <span className="pixel text-base tracking-[1px]">{header.wordmark}</span>
       </a>
-      <a
+      <CtaLink
+        location="header"
         href="#join"
         className="inline-flex min-h-11 items-center border border-line-3 px-[18px] py-3 font-mono text-[13px] leading-[normal] tracking-[1.5px] no-underline"
       >
         {header.cta}
-      </a>
+      </CtaLink>
     </header>
   );
 }

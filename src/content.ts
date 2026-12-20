@@ -159,13 +159,18 @@ export function dayOneEmailText(): string {
   ].join("\n\n");
 }
 
+/** Absolute URL of the email header image, e.g. https://<site>/media/email-header.jpg. */
+export function dayOneEmailImageUrl(siteUrl: string): string {
+  return new URL(dayOneEmail.headerImage.src, siteUrl.replace(/\/+$/, "") + "/").toString();
+}
+
 /**
  * Simple, table-based, inline-styled HTML version of the Day 1 email.
- * `siteUrl` makes the header image URL absolute (email clients need that).
+ * `siteUrl` must be the public https site: email clients only load absolute https images.
  */
 export function dayOneEmailHtml(siteUrl: string): string {
   const e = dayOneEmail;
-  const img = new URL(e.headerImage.src, siteUrl).toString();
+  const img = dayOneEmailImageUrl(siteUrl);
   const p = (text: string, extra = "") =>
     `<p style="margin:0 0 18px;font-family:Menlo,Consolas,'Courier New',monospace;font-size:15px;line-height:1.7;color:#C9C6BF;${extra}">${escapeHtml(text)}</p>`;
   return `<!doctype html>

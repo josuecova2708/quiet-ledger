@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { LogoMark } from "@/components/Logo";
+import { DataLayerInit } from "@/components/tracking/DataLayerInit";
+import { GenerateLead } from "@/components/tracking/GenerateLead";
 import { thankYou } from "@/content";
 
 export const metadata: Metadata = {
@@ -15,11 +16,14 @@ export const metadata: Metadata = {
 export default function ThankYouPage() {
   return (
     <>
+      <DataLayerInit />
+      <GenerateLead />
       <header className="mx-auto flex max-w-[1344px] items-center px-8 py-6">
-        <Link href="/" className="flex min-h-11 items-center gap-3 font-mono text-[13px] tracking-[1.5px] no-underline">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Full page loads on purpose: GTM "All Pages" tags (Meta PageView) must fire on every page. See TRACKING.md. */}
+        <a href="/" className="flex min-h-11 items-center gap-3 font-mono text-[13px] tracking-[1.5px] no-underline">
           <LogoMark />
           {thankYou.back}
-        </Link>
+        </a>
       </header>
       <main className="mx-auto flex max-w-[1344px] flex-col gap-10 px-8 pt-12 pb-28">
         <div className="flex flex-col gap-7">

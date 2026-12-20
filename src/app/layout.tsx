@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, JetBrains_Mono, Silkscreen } from "next/font/google";
+import { GoogleTagManager } from "@/components/tracking/GoogleTagManager";
 import { site } from "@/content";
 import "./globals.css";
 
@@ -62,7 +63,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Scroll-reveal "before" states apply only when JS runs (see globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.setAttribute("data-js","")` }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <GoogleTagManager />
+      </body>
     </html>
   );
 }

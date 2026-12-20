@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import { stickyCta } from "@/content";
+import { track } from "@/lib/tracking";
 import { EMAIL_INPUT_ID } from "./LeadForm";
 
 const FORM_ID = "join";
@@ -19,6 +20,7 @@ export function StickyCta() {
   }, []);
 
   function onClick(event: MouseEvent<HTMLAnchorElement>) {
+    track("cta_click", { location: "sticky" });
     const form = document.getElementById(FORM_ID);
     const input = document.getElementById(EMAIL_INPUT_ID);
     if (!form || !input) return; // fall back to the plain #join anchor

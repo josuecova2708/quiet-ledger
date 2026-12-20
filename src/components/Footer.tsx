@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { footer } from "@/content";
 
 export function Footer() {
@@ -12,9 +11,9 @@ export function Footer() {
             <span key={link.href}>
               {" · "}
               {/* Negative margin keeps the line box while giving a 44px-tall tap target. */}
-              <Link href={link.href} className="-my-3.5 inline-block py-3.5 text-faint no-underline hover:text-accent">
+              <a href={link.href} className="-my-3.5 inline-block py-3.5 text-faint no-underline hover:text-accent">
                 {link.label}
-              </Link>
+              </a>
             </span>
           ))}
         </p>

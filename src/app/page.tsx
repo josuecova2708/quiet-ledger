@@ -8,10 +8,14 @@ import { EmailPreview } from "@/components/EmailPreview";
 import { Problem } from "@/components/Problem";
 import { RevealObserver } from "@/components/RevealObserver";
 import { StickyCta } from "@/components/StickyCta";
+import { DataLayerInit } from "@/components/tracking/DataLayerInit";
+import { ScrollDepth } from "@/components/tracking/ScrollDepth";
 
 export default function Home() {
   return (
     <>
+      {/* Phase 4 replaces the fixed "a" with the visitor's assigned variant. */}
+      <DataLayerInit variant="a" />
       <Header />
       <main>
         <Hero variant="a" />
@@ -26,6 +30,7 @@ export default function Home() {
       <div aria-hidden="true" className="h-[calc(81px+env(safe-area-inset-bottom))] md:hidden" />
       <StickyCta />
       <RevealObserver />
+      <ScrollDepth />
     </>
   );
 }
