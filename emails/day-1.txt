@@ -1,0 +1,23 @@
+Subject: Day 1 — What a blockchain really is (10 min)
+
+Hi,
+
+A blockchain is a shared record of transactions. Instead of one bank keeping the books, thousands of computers keep identical copies and agree on every new entry before it is added.
+
+Because anyone can check that record, it is very hard to quietly change the past. That is the real idea behind crypto: a history that no single company controls and anyone can verify.
+
+What a blockchain does not do is protect you from your own mistakes. If you send coins to the wrong address, or to a scammer, the record keeps that transfer perfectly. There is no bank to call and no undo button.
+
+So a blockchain gives you transparency, not safety. Safety comes from how you store your keys and what you choose to click, and that is what the next four days are about.
+
+Today's exercise (2 minutes): Search for “Bitcoin block explorer” and open one. Look at the latest block. You do not need an account or any coins. Notice that every transaction is visible, but no names are attached.
+
+Tomorrow: wallets and keys, and the one mistake that is never reversible.
+
+— Quiet Ledger
+
+---
+
+Educational content only. Not financial advice. Crypto assets are volatile and you can lose money.
+
+You are getting this because you signed up for the free Quiet Ledger course. Unsubscribe: {{unsubscribe_url}}
