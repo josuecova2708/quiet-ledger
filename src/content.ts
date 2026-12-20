@@ -29,6 +29,15 @@ export const hero = {
     label: "Email address",
     placeholder: "you@email.com",
     button: "START THE FREE COURSE",
+    sending: "SENDING…",
+    honeypotLabel: "Leave this field empty",
+    errors: {
+      required: "Enter your email address.",
+      invalid: "That email address doesn’t look right. Check it for typos.",
+      network: "Couldn’t reach the server. Check your connection and try again.",
+      timeout: "This is taking longer than it should. Please try again.",
+      generic: "Something went wrong on our side. Please try again.",
+    },
   },
   microcopy: "Free. No upsell in the course. Unsubscribe in one click.",
   // Silent decorative loop. Plays only while on screen; never under reduced motion.
@@ -218,6 +227,21 @@ export const finalCta = {
 
 export const stickyCta = {
   cta: "START THE FREE COURSE",
+};
+
+export const thankYou = {
+  title: "You’re in — Quiet Ledger",
+  description: "Your free 5-day crypto course is on its way.",
+  eyebrow: "■ SUBSCRIBED · DAY 1 OF 5",
+  line1: "You’re in.",
+  line2: "CHECK YOUR INBOX.",
+  body: "Day 1 arrives in the next few minutes from hello@quietledger.example. One idea, about 10 minutes, no jargon.",
+  tipsTitle: "IF YOU CAN’T FIND IT",
+  tips: [
+    "Check your Spam or Promotions folder and move the email to your inbox, so Days 2–5 land in the right place.",
+    "Add hello@quietledger.example to your contacts.",
+  ],
+  back: "← Back to Quiet Ledger",
 };
 
 export const footer = {

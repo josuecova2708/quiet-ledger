@@ -83,15 +83,35 @@ Full brief: `docs/BRIEF.md`. Approved design (static, variant A): `docs/design-r
 Next.js 16 (App Router, `cacheComponents` on) + TypeScript + Tailwind v4, deployed on Vercel.
 Routes: `/`, `/thank-you`, `/privacy`, `/terms`.
 
-Env vars: `N8N_WEBHOOK_URL`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_SITE_URL`.
+Env vars (see `.env.example`): `N8N_WEBHOOK_URL`, optional `N8N_WEBHOOK_SECRET`,
+`NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_SITE_URL`.
+
+## Lead pipeline
+
+- `src/lib/lead.ts`: one zod schema (`zod/mini`, to keep the browser bundle small) used by the form
+  and by `POST /api/lead`. Attribution fields never fail validation; bad values become `""`.
+- `src/lib/attribution.ts`: first-touch UTMs, referrer and landing URL, stored in
+  sessionStorage key `ql_attribution`. Any `*mail*` query param is stripped from `landing_url`.
+- `src/app/api/lead/route.ts` forwards exactly: email, variant, utm_source, utm_medium,
+  utm_campaign, utm_content, utm_term, referrer, landing_url, timestamp (server ISO time).
+  - The visitor waits at most 3s. If n8n is slower (cold start), the response is sent and delivery
+    continues in the background via `after()` (25s per attempt, `maxDuration = 60`).
+  - One retry on network error or 5xx; never on timeout or 4xx (avoids a duplicate Day 1 email).
+  - A valid email always gets `{ ok: true }`; failures are logged as one JSON line
+    (`lead_forwarded`, `lead_forward_deferred`, `lead_forward_failed`, `lead_forward_skipped`,
+    `lead_honeypot`). Logs never contain the email.
+  - Honeypot field `ql_extra`: filled → fake success, not forwarded. Cross-origin → 403,
+    non-JSON → 415, body > 8 KB → 413.
+- The email is only ever in the JSON body, never in a URL. `/thank-you` is static and `noindex`
+  (so Lighthouse SEO is 63 there by design).
+- The form guards against double submit (ref lock + disabled button), keeps a fixed button width
+  while showing "SENDING…", and shows inline errors (`role="alert"`, `aria-invalid`).
 
 ## Phases (see brief for detail)
 
 1. **Build the page.** Components, fonts, hero media loop, email preview, motion, sticky mobile
    CTA, native `<details>` FAQ, metadata/OG/favicon/canonical. *(done)*
-2. **Form → n8n.** zod validation (client + server), honeypot, `POST /api/lead` → `N8N_WEBHOOK_URL`
-   with a 3s timeout. Never block the redirect and never put the email in a URL. UTMs are kept
-   in sessionStorage. On success, redirect to `/thank-you`.
+2. **Form → n8n.** *(done)* See "Lead pipeline" above.
 3. **Tracking.** GTM, a typed `track()` helper that pushes to `dataLayer`, and the events
    `cta_click`, `form_start`, `lead_submit`, `scroll_depth` and `generate_lead` (no video event:
    the hero clip is decorative).
