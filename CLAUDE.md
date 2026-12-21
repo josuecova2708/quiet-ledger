@@ -117,7 +117,8 @@ Env vars (see `.env.example`): `N8N_WEBHOOK_URL`, optional `N8N_WEBHOOK_SECRET`,
 - `src/lib/tracking.ts`: typed `track(event, params)` → `window.dataLayer`. It adds `variant` to
   every event and resets other events' params to `undefined`, so GTM never sees stale values.
   `trackThen()` waits for GTM's `eventCallback` (1.2s max) before leaving the page.
-- Events: `cta_click {location}` (header, hero, final, sticky), `form_start` (first focus, once
+- Events: `cta_click {location}` (header, hero, final, sticky; the hero one is skipped while a
+  submit is in flight), `form_start` (first focus, once
   per page view), `lead_submit` (server accepted), `scroll_depth {percent}` (25/50/75/90, once
   each, scroll only), `generate_lead` (`/thank-you`, once per session, only after a sign-up in
   this session). There is no video event.
@@ -152,8 +153,11 @@ Env vars (see `.env.example`): `N8N_WEBHOOK_URL`, optional `N8N_WEBHOOK_SECRET`,
 2. **Form → n8n.** *(done)* See "Lead pipeline" above.
 3. **Tracking.** *(done)* See "Tracking" above and `TRACKING.md`.
 4. **A/B test.** *(done)* See "A/B test" above and the README.
-5. **QA and polish.** Lighthouse, widths 360/390/768/1280/1440, event dedupe, form edge cases,
-   README.
+5. **QA and polish.** *(done)* Measured live with the real tags (README → Lighthouse). The page
+   alone is 100×4. With tags: Performance 95–96, Best Practices 77 from Meta's `fr` third-party
+   cookie. **Decision (owner): keep the browser Pixel and accept the 77.** Don't consent-gate
+   or remove the Pixel to raise the score. The README's "Next steps" covers the production path
+   (Pixel + CAPI deduplicated by `event_id`, Consent Mode for EU).
 
 ## Commands
 

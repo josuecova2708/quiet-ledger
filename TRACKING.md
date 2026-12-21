@@ -90,6 +90,8 @@ In current GTM the old "GA4 Configuration" tag is called **Google tag**.
 - Configuration settings → Configuration parameter: `variant` = `{{DLV - variant}}`.
   This adds the variant to the automatic `page_view` too. It works because the site pushes
   `variant` before GTM starts.
+  **Check it:** in GA4 DebugView, `page_view` must show `variant`. Without it you can't
+  split page views (the A/B denominator) by variant.
 - Trigger: **Initialization - All Pages**.
 
 ### GA4 event tags (one per event)
@@ -128,10 +130,15 @@ Separate tags are easier to read in Tag Assistant.)
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set', 'autoConfig', false, 'PIXEL_ID');
   fbq('init', 'PIXEL_ID');
   fbq('track', 'PageView');
   </script>
   ```
+- The `autoConfig` line turns off Meta's **automatic events**. Without it, Meta sends its own
+  `SubscribedButtonClick` on every CTA tap (seen on the live site) and runs more script on load.
+  Our own events already cover clicks. Put it before `init`. Alternatively, turn off
+  "Track events automatically without code" in Events Manager → Pixel → Settings.
 - Advanced settings → Tag firing options: **Once per page**. This stops tag sequencing below
   from sending a second PageView.
 - Trigger: **All Pages**.

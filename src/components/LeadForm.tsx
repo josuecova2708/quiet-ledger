@@ -119,7 +119,11 @@ export function LeadForm({ variant = "a" }: { variant?: Variant }) {
         type="submit"
         disabled={submitting}
         // Mouse, tap and Enter in the field (implicit submit clicks the button) all count.
-        onClick={() => track("cta_click", { location: "hero" })}
+        // Clicks while a submit is in flight are ignored by the form, so they are not tracked
+        // either (a double tap gives one cta_click, matching the single request).
+        onClick={() => {
+          if (!inFlight.current) track("cta_click", { location: "hero" });
+        }}
         className="cta min-h-14 flex-none cursor-pointer rounded-none border-0 px-[26px] font-mono text-sm font-medium tracking-[1.5px] disabled:cursor-wait"
       >
         {/* Both labels share one grid cell, so the button never changes width. */}
