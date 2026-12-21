@@ -28,7 +28,7 @@ export function Hero({ variant = "a" }: { variant?: Variant }) {
       <div className="flex w-full min-w-0 flex-col gap-7 min-[900px]:flex-[999_1_560px]">
         <p className="m-0 font-mono text-xs leading-[normal] tracking-[2px] text-muted">{hero.eyebrow}</p>
         <h1 className="m-0 leading-[.92] tracking-[-2px]">
-          <span className="block text-[clamp(56px,8vw,112px)] font-extrabold">{headline.line1}</span>
+          <span className="block text-[clamp(56px,8vw,112px)] font-extrabold">{headline.line1}</span>{" "}
           <span className="pixel mt-3 block text-[clamp(44px,6.4vw,90px)] leading-none tracking-normal whitespace-pre-line">
             <PixelLine text={headline.line2} />
           </span>

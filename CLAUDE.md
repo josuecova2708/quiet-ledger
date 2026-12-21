@@ -85,7 +85,8 @@ Full brief: `docs/BRIEF.md`. Approved design (static, variant A): `docs/design-r
 ## Stack
 
 Next.js 16 (App Router, `cacheComponents` on) + TypeScript + Tailwind v4, deployed on Vercel.
-Routes: `/`, `/thank-you`, `/privacy`, `/terms`.
+Routes: `/` (rewritten by `src/proxy.ts` to the prerendered `/a` or `/b`), `/thank-you`,
+`/privacy`, `/terms`. `src/app/page.tsx` is a variant-A safety net only.
 
 Env vars (see `.env.example`): `N8N_WEBHOOK_URL`, optional `N8N_WEBHOOK_SECRET`,
 `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_SITE_URL`.
@@ -132,14 +133,25 @@ Env vars (see `.env.example`): `N8N_WEBHOOK_URL`, optional `N8N_WEBHOOK_SECRET`,
   Run `npx lighthouse@13.9.1` (pinned): a bare `npx lighthouse` may pick up 12.x, whose LCP model
   reports ~3.0s for the same page.
 
+## A/B test
+
+- Hero headline only (`hero.headline.a|b` in content.ts). The whole page is
+  `<LandingPage variant>` (`src/components/LandingPage.tsx`), rendered by `src/app/a` and
+  `src/app/b`; anything variant-specific goes through that prop, never through cookies or JS.
+- `src/proxy.ts` (Next 16's renamed middleware; matcher `/`, `/a`, `/b`): `?v=a|b` → cookie
+  `ql_variant` → 50/50 pick (`src/lib/ab.ts`). Rewrites `/` to `/a` or `/b`, sets the cookie
+  (30 days, HttpOnly, also for a forced `?v=`) and `Cache-Control: private, no-cache`. Direct
+  `/a` or `/b` → 307 to `/?v=…`. Canonical stays `/`.
+- The variant reaches the dataLayer via `<DataLayerInit variant>` and the lead payload via
+  `<LeadForm variant>`.
+
 ## Phases (see brief for detail)
 
 1. **Build the page.** Components, fonts, hero media loop, email preview, motion, sticky mobile
    CTA, native `<details>` FAQ, metadata/OG/favicon/canonical. *(done)*
 2. **Form → n8n.** *(done)* See "Lead pipeline" above.
 3. **Tracking.** *(done)* See "Tracking" above and `TRACKING.md`.
-4. **A/B test** on the hero headline. Middleware assigns a cookie (30 days) and rewrites to
-   pre-rendered `/a` and `/b`. `?v=` forces a variant.
+4. **A/B test.** *(done)* See "A/B test" above and the README.
 5. **QA and polish.** Lighthouse, widths 360/390/768/1280/1440, event dedupe, form edge cases,
    README.
 

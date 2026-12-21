@@ -14,6 +14,10 @@ On every page load, **before GTM loads**, an inline script pushes the visitor's 
 { variant: "a" }          // "a" or "b", kept for the whole session
 ```
 
+The variant comes from the A/B test (`src/proxy.ts`, see the README): the landing page is the
+prerendered `/a` or `/b`, so it is in the HTML. `/thank-you` and the legal pages reuse the one
+stored for the session.
+
 Then these events:
 
 | Event | Parameters | Fires when | How often |
