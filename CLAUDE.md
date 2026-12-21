@@ -50,6 +50,8 @@ Full brief: `docs/BRIEF.md`. Approved design (static, variant A): `docs/design-r
 
 - Layout: max width 1280px content + 32px side padding (Tailwind `max-w-[1344px]`, FAQ `max-w-[1024px]`; the reference uses content-box), section eyebrows are
   `NN / TITLE` in 12px mono with 2px tracking.
+- Hero is two columns from 900px (no wrap; columns shrink). Below that it stacks: form first,
+  media capped at 420px and centred. The header CTA is hidden below 640px (sticky CTA covers it).
 - Section order: Header → Hero (form + looping media) → 01 Problem → 02 Days →
   03 Email preview ("What Day 1 looks like") → 04 FAQ → Final CTA → Footer. Mobile also gets a
   sticky CTA.
@@ -62,7 +64,9 @@ Full brief: `docs/BRIEF.md`. Approved design (static, variant A): `docs/design-r
 - Every animation runs once. Under `prefers-reduced-motion: reduce` nothing animates and every
   element is in its final state. "Before" states apply only under `html[data-js]` (set by an
   inline script in the layout), so the page is fully visible without JS.
-- Current motion: hero pixel line types in on load (per-letter opacity, ≤ 1s, text in HTML);
+- Current motion: hero pixel line is fully visible at first paint and only an amber `_` cursor after it
+  blinks three times (1.6s) then goes out (per-letter typing stalled behind hydration on slow
+  phones, so it was dropped);
   Days rows fade/slide up 12px with the label turning amber (staggered); Problem labels glitch
   once; email-preview squares fill amber one by one.
 - Hero media: a silent `<video>` loop (`/media/hero-loop.mp4`) over the poster `<img>`
@@ -125,6 +129,8 @@ Env vars (see `.env.example`): `N8N_WEBHOOK_URL`, optional `N8N_WEBHOOK_SECRET`,
   lint disables on those lines are deliberate.
 - Lighthouse runs on this laptop vary with machine load. Check `environment.benchmarkIndex`
   in the JSON: about 3300 is normal, and below about 1500 the scores aren't comparable.
+  Run `npx lighthouse@13.9.1` (pinned): a bare `npx lighthouse` may pick up 12.x, whose LCP model
+  reports ~3.0s for the same page.
 
 ## Phases (see brief for detail)
 

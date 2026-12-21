@@ -93,10 +93,24 @@
   background-color: var(--color-accent);
 }
 
-@keyframes ql-show {
-  to {
-    opacity: 1;
-  }
+/* Hero cursor: the pixel line is fully visible at first paint; only a cursor
+   after it blinks three times and goes out. It sits in a zero-width box, so it
+   never moves the text. Hidden by default (no JS, reduced motion). */
+.type-cursor {
+  position: absolute;
+  top: 0;
+  left: 0.08em;
+  color: var(--color-accent);
+  opacity: 0;
+}
+
+@keyframes ql-cursor {
+  0%, 24% { opacity: 1; }
+  25%, 37% { opacity: 0; }
+  38%, 62% { opacity: 1; }
+  63%, 75% { opacity: 0; }
+  76%, 99% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @keyframes ql-glitch {
@@ -110,10 +124,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero pixel line: letters appear one by one (pure CSS, ≤ 1s). */
-  .type-ch {
-    opacity: 0;
-    animation: ql-show 0s steps(1, end) var(--d, 0ms) forwards;
+  /* Hero cursor: blinks from first paint, gone after 1.6s. */
+  [data-js] .type-cursor {
+    animation: ql-cursor 1.6s steps(1, end) forwards;
   }
 
   /* Days rows: fade + slide up 12px, label turns amber. */
